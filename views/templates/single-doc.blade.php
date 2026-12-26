@@ -12,7 +12,7 @@
 @section('main')
     @include('theme::partials.directory-data')
     @php
-        extract(temecms_docs_frame($navigation ?? null, $themeSettings ?? [], $teme ?? null, $site, (string) $page->url));
+        extract(temecms_docs_frame($navigation ?? null, $themeSettings ?? [], $teme ?? null, $site, (string) $page->url, $page));
         $prose = temecms_doc_prose($page->bodyHtml);
         $toc = $prose['toc'];
         $group = trim((string) ($page->field('group')?->text ?? ''));

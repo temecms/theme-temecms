@@ -13,7 +13,8 @@
     @include('theme::partials.directory-data')
     @php
         $here = (string) ($page->subject?->url ?? ($themeSettings['docs_address'] ?? '/'));
-        extract(temecms_docs_frame($navigation ?? null, $themeSettings ?? [], $teme ?? null, $site, $here));
+        $holder = collect($page->items)->first(fn ($item) => (string) ($item->field('docs_tree_1')?->value ?? '') !== '');
+        extract(temecms_docs_frame($navigation ?? null, $themeSettings ?? [], $teme ?? null, $site, $here, $holder));
         $summaries = [];
         foreach ($page->items as $item) {
             $summaries[rtrim((string) $item->url, '/')] = (string) ($item->standfirst ?? '');
@@ -21,7 +22,12 @@
             $index[] = ['title' => $item->title, 'url' => $item->url, 'summary' => (string) ($item->standfirst ?? ''), 'group' => $group !== '' ? $group : (string) ($item->field('guide')?->text ?? '')];
         }
         $summaryOf = fn (?string $url) => $summaries[rtrim((string) $url, '/')] ?? '';
-        $firstOf = function (string $slot) use ($navigation) {
+        $firstOf = function (string $slot) use ($navigation, $groups) {
+            // The guide's first page: the synced tree's, else its menu's.
+            $synced = collect($groups)->first(fn ($g) => 'docs-'.($g['guide'] ?? '') === $slot);
+            if ($synced !== null) {
+                return $synced['items'][0];
+            }
             $f = temecms_docs_flat([['label' => '', 'current' => false, 'items' => $navigation[$slot] ?? []]]);
 
             return $f[0] ?? null;

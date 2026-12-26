@@ -321,3 +321,30 @@ it('sets a README\'s wide picture and the phone picture after it as one composit
         ->and($html)->toMatch('/<div class="shot-duo"><figure class="card-image card-image--wide">.*?site-desktop.*?<figure class="card-image card-image--column pair-phone">.*?site-phone.*?<\/figure><\/div>/s')
         ->and($html)->toContain('<figure class="card-image card-image--column"><img src="/m/table-w640.webp"');
 });
+
+it('builds the docs tree from what the docs sync keeps on each guide, before any menu', function (): void {
+    $tree = json_encode([
+        ['guide' => 'editors', 'group' => 'Getting started', 'pages' => [['Signing in', 'signing-in'], ['Your account', 'your-account-and-notifications']]],
+        ['guide' => 'developers', 'group' => 'Plugins', 'pages' => array_map(fn (int $n): array => ["Page {$n}", "plugins-page-{$n}"], range(1, 21))],
+    ]);
+    $guide = directoryItem('Signing in', ['docs_tree_1' => substr($tree, 0, 200), 'docs_tree_2' => substr($tree, 200)]);
+    $groups = temecms_docs_synced($guide, 'https://temecms.com/docs/signing-in/');
+
+    expect(array_column($groups, 'label'))->toBe(['Getting started', 'Plugins'])
+        ->and(array_column($groups, 'current'))->toBe([true, false])
+        ->and($groups[0]['items'][1]['url'])->toBe('/docs/your-account-and-notifications/')
+        ->and(temecms_docs_flat($groups))->toHaveCount(23)
+        ->and(temecms_docs_synced(directoryItem('Old'), '/docs/'))->toBe([]);
+
+    $html = drawView('partials.dir.docs-tree', ['groups' => $groups, 'versions' => [], 'versionLabel' => '4.9']);
+
+    // The long group is folded until the reader is in it.
+    expect(preg_match_all('/<details class="tree-group"\s+open\s*>/', $html))->toBe(1)
+        ->and($html)->toContain('<a href="/docs/signing-in/"  aria-current="page" >Signing in</a>');
+});
+
+it('gives headings the ids GitHub gives them, so links between guides land on them', function (): void {
+    $ids = array_column(temecms_doc_prose('<h2>What\'s new in <code>teme.json</code>?</h2><h2 id="01MASPQP3D7PPQTE2F62NE6QDE">Set up: step 1</h2><h2 id="mine">Kept</h2>')['toc'], 'id');
+
+    expect($ids)->toBe(['whats-new-in-temejson', 'set-up-step-1', 'mine']);
+});
