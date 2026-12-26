@@ -38,6 +38,8 @@ function directoryItem(string $title, array $fields = [], array $extra = []): ob
 
         public string $bodyHtml = '';
 
+        public ?DateTimeInterface $revised = null;
+
         public function __construct(public string $title, private array $fields, array $extra)
         {
             $this->url = $extra['url'] ?? '/plugins/'.strtolower(str_replace(' ', '-', $title)).'/';
@@ -405,4 +407,20 @@ it('shows four plugins on the home page, the team\'s picks first and then the ne
 
     expect($names[1])->toBe(['Picked', 'New', 'Next', 'Mid'])
         ->and(trim(drawView('partials.home.plugins', ['items' => []])))->toBe('');
+});
+
+it('lets a long key in a guide\'s table break after its dots, slashes and underscores, and leaves a short one whole', function (): void {
+    $html = temecms_doc_prose('<table><tr><td><code>settings.*.fields.*.choices</code></td><td><code>manifest</code></td><td><code>php artisan teme:theme:check &lt;code&gt;</code></td></tr></table><p><code>app/Domain/Fields/FieldType.php</code></p>')['html'];
+
+    expect($html)->toContain('<code>settings.<wbr>*.<wbr>fields.<wbr>*.<wbr>choices</code>')
+        ->toContain('<code>manifest</code>')
+        ->toContain('&lt;code&gt;</code>')
+        ->toContain('<p><code>app/Domain/Fields/FieldType.php</code></p>');
+});
+
+it('gives a guide with no headings the room of "On this page"', function (): void {
+    $guide = fn (string $body): string => drawView('templates.single-doc', ['page' => directoryItem('A guide', ['group' => 'Themes'], ['bodyHtml' => $body, 'revised' => new DateTimeImmutable('2026-12-01')])]);
+
+    expect($guide('<p>Words.</p>'))->toContain('no-otp')
+        ->and($guide('<h2>One</h2><p>Words.</p>'))->not->toContain('no-otp');
 });

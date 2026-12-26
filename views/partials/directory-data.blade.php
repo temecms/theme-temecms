@@ -252,6 +252,22 @@
                 $wrap->setAttribute('aria-label', __('Table'));
                 $table->parentNode->replaceChild($wrap, $table);
                 $wrap->appendChild($table);
+                // A long key may break after its dots, slashes and underscores, never in the middle of a word.
+                foreach (iterator_to_array($table->getElementsByTagName('code')) as $code) {
+                    if (mb_strlen($code->textContent) < 20 || $code->getElementsByTagName('*')->length > 0) {
+                        continue;
+                    }
+                    $parts = preg_split('~(?<=[./_:])(?=[^\s./_:])~u', $code->textContent) ?: [];
+                    while ($code->firstChild !== null) {
+                        $code->removeChild($code->firstChild);
+                    }
+                    foreach ($parts as $i => $part) {
+                        if ($i > 0) {
+                            $code->appendChild($dom->createElement('wbr'));
+                        }
+                        $code->appendChild($dom->createTextNode($part));
+                    }
+                }
             }
             $out = '';
             foreach ($dom->getElementsByTagName('body')->item(0)->childNodes as $node) {
