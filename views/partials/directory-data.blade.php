@@ -188,8 +188,10 @@
                     continue;
                 }
                 $id = $el->getAttribute('id');
-                if ($id === '') {
-                    $id = trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower($el->textContent)), '-') ?: 'section';
+                // Teme gives a heading its block's ID, which nobody would write in a link.
+                if ($id === '' || preg_match('/^[0-9A-HJKMNP-TV-Z]{26}$/', $id) === 1) {
+                    // As GitHub makes it, so a link to a guide's heading written there works here.
+                    $id = str_replace(' ', '-', trim((string) preg_replace('/[^\p{L}\p{N} _-]+/u', '', mb_strtolower(trim($el->textContent))))) ?: 'section';
                 }
                 $base = $id;
                 for ($n = 2; isset($used[$id]); $n++) {
@@ -309,6 +311,37 @@
             return $groups;
         }
 
+        /**
+         * The documentation's tree as the site plugin's docs sync keeps it on every guide, in the parts one field holds
+         * each: the guides' groups in order, with each page's title and the last part of its address. Empty when the
+         * item holds none, and then the menus make the tree.
+         *
+         * @return list<array{label: string, guide: string, current: bool, items: list<array<string, mixed>>}>
+         */
+        function temecms_docs_synced(?object $item, string $here): array
+        {
+            $json = '';
+            foreach (range(1, 4) as $part) {
+                $json .= (string) ($item?->field('docs_tree_'.$part)?->value ?? '');
+            }
+            $tree = $json === '' ? null : json_decode($json, true);
+            $path = rtrim((string) (parse_url($here, PHP_URL_PATH) ?? $here), '/');
+            $groups = [];
+            foreach (is_array($tree) ? $tree : [] as $group) {
+                $items = [];
+                foreach (is_array($group['pages'] ?? null) ? $group['pages'] : [] as $page) {
+                    if (is_string($page[0] ?? null) && is_string($page[1] ?? null)) {
+                        $items[] = ['label' => $page[0], 'url' => '/docs/'.$page[1].'/', 'current' => $path === '/docs/'.$page[1], 'opensNewTab' => false, 'heading' => false, 'children' => []];
+                    }
+                }
+                if ($items !== []) {
+                    $groups[] = ['label' => (string) ($group['group'] ?? ''), 'guide' => (string) ($group['guide'] ?? ''), 'current' => in_array(true, array_column($items, 'current'), true), 'items' => $items];
+                }
+            }
+
+            return $groups;
+        }
+
         /** The tree's links in reading order, for previous and next. */
         function temecms_docs_flat(array $groups): array
         {
@@ -362,14 +395,14 @@
 
         /**
          * What every docs page's frame needs: the tree's groups and its links in order, the versions and the label,
-         * the docs home, the feedback link, and the search's list and where to fetch the fuller one.
+         * the docs home, the feedback link (the tree from $guide, any item of the docs, when the sync keeps it there), and the search's list and where to fetch the fuller one.
          *
          * @return array<string, mixed>
          */
-        function temecms_docs_frame(?array $navigation, array $themeSettings, mixed $teme, object $site, string $here): array
+        function temecms_docs_frame(?array $navigation, array $themeSettings, mixed $teme, object $site, string $here, ?object $guide = null): array
         {
             $guideLabels = ['docs-editors' => __('The editors’ guide'), 'docs-operators' => __('The operators’ guide'), 'docs-developers' => __('For developers')];
-            $groups = temecms_docs_tree($navigation ?? [], $guideLabels);
+            $groups = temecms_docs_synced($guide, $here) ?: temecms_docs_tree($navigation ?? [], $guideLabels);
             $versionLabel = trim((string) ($themeSettings['docs_version'] ?? ''));
             if ($versionLabel === '' && is_array($teme)) {
                 $versionLabel = trim((string) ($teme['release'] ?? ''));

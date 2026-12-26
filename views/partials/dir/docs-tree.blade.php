@@ -1,4 +1,4 @@
-{{-- The documentation's tree: the version switcher, then each group (open when it holds the page, and on wide screens), each nested group closed unless it holds the page. Given $groups, $versions, $versionLabel. --}}
+{{-- The documentation's tree: the version switcher, then each group (open, but for a long one that doesn't hold the page), each nested group closed unless it holds the page. Given $groups, $versions, $versionLabel. --}}
 <nav class="docs-tree" id="docs-tree" aria-label="{{ __('Documentation') }}" data-docs-tree>
     <div class="tree-close"><span>{{ __('Documentation') }}</span><button type="button" class="close-x" data-tree-close aria-label="{{ __('Close the menu') }}">@include('theme::partials.dir.glyph', ['icon' => 'x'])</button></div>
     @if ($versions !== [])
@@ -9,7 +9,7 @@
         <div class="tree-top"><span class="ver"><span>{{ __('Version') }}</span> <b>{{ $versionLabel }}</b></span></div>
     @endif
     @foreach ($groups as $g)
-        <details class="tree-group" open>
+        <details class="tree-group" @if ($g['current'] || count($g['items']) <= 20) open @endif>
             <summary>{{ $g['label'] }}@include('theme::partials.dir.glyph', ['icon' => 'chev'])</summary>
             @include('theme::partials.dir.docs-tree-items', ['items' => $g['items']])
         </details>

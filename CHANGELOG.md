@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- **The documentation's menu** is the one the temecms-site plugin (1.2.0) keeps from Teme's guides: every guide, in its group. Without it the menus `docs`, `docs-editors`, `docs-operators` and `docs-developers` make it, as before. A group of more than twenty pages is folded until the reader is in it.
+- The docs home's three cards start with each guide's first page.
+- A heading's address is the one GitHub gives it, so a link to a heading written in a guide lands on it here.
+
 ## 0.3.0
 
 The free plugin and theme directory, as drawn: the theme draws the fields the temecms-site plugin (1.1.0) fills from the directory's index.
