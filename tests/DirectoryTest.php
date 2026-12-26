@@ -348,3 +348,61 @@ it('gives headings the ids GitHub gives them, so links between guides land on th
 
     expect($ids)->toBe(['whats-new-in-temejson', 'set-up-step-1', 'mine']);
 });
+
+/** The home page, on a site that runs this version of Teme. */
+function homePage(string $version = '4.9.10'): string
+{
+    config(['teme.version' => $version]);
+
+    return drawView('templates.single-page-home', ['page' => directoryItem('Made to create.', ['emphasis' => 'create.'], ['standfirst' => 'Teme is for newsrooms.', 'bodyHtml' => '<p>Old words.</p>'])]);
+}
+
+it('opens the home page with the page\'s own title and standfirst, and says the rest itself', function (): void {
+    $html = homePage();
+
+    expect($html)->toContain('Teme is for newsrooms.')
+        ->toContain('<a class="btn btn-primary" href="#install">Install Teme</a>')
+        ->toContain('id="install"')
+        ->not->toContain('Old words.')
+        ->and(substr_count($html, '<h1'))->toBe(1);
+});
+
+it('names the release the site runs on the home page and in its commands, and leaves both out for a build that is not a release', function (): void {
+    expect(homePage())->toContain('Version 4.9.10')->toContain('ghcr.io/temecms/teme:4.9.10')
+        ->and(homePage('4.10.0-dev'))->not->toContain('Version ')->not->toContain('ghcr.io/temecms/teme:')->toContain('The install guide');
+});
+
+it('gives every choice on the home page a panel, and every button drawn in a picture a choice', function (): void {
+    $html = homePage();
+    preg_match_all('/<input type="radio"[^>]* id="([^"]+)"/', $html, $choices);
+    preg_match_all('/class="home-panel" data-for="([^"]+)"/', $html, $panels);
+    preg_match_all('/<label class="home-spot[^"]*" for="([^"]+)"/', $html, $spots);
+    $css = (string) file_get_contents(dirname(__DIR__).'/assets/css/home.css');
+
+    expect($choices[1])->toHaveCount(7)
+        ->and($panels[1])->toBe($choices[1])
+        ->and($spots[1])->toHaveCount(2)
+        ->and(array_diff($spots[1], $choices[1]))->toBe([]);
+    foreach ($choices[1] as $id) {
+        expect($css)->toContain(':has(#'.$id.':checked) [data-for="'.$id.'"]');
+    }
+});
+
+it('has every picture the home page asks for, with its size', function (): void {
+    preg_match_all('~(?:src|srcset)="[^"]*/shots/home/([a-z-]+\.webp)"[^>]*? width="(\d+)"~', homePage(), $pictures);
+
+    expect($pictures[1])->toHaveCount(24)
+        ->and($pictures[2])->not->toContain('0');
+    foreach ($pictures[1] as $file) {
+        expect(is_file(dirname(__DIR__).'/public/shots/home/'.$file))->toBeTrue();
+    }
+});
+
+it('shows four plugins on the home page, the team\'s picks first and then the newest updated', function (): void {
+    $plugin = fn (string $name, string $on, bool $picked = false) => directoryItem($name, ['summary' => $name.' does it.', 'author_name' => 'Someone', 'picked' => $picked, 'updated_on' => new DateTimeImmutable($on)]);
+    $html = drawView('partials.home.plugins', ['items' => [$plugin('Old', '2026-01-01'), $plugin('New', '2026-12-01'), $plugin('Picked', '2025-01-01', true), $plugin('Mid', '2026-06-01'), $plugin('Next', '2026-07-01')]]);
+    preg_match_all('/<b>([^<]+)<\/b>/', $html, $names);
+
+    expect($names[1])->toBe(['Picked', 'New', 'Next', 'Mid'])
+        ->and(trim(drawView('partials.home.plugins', ['items' => []])))->toBe('');
+});

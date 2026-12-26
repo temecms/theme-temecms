@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0
+
+- **A new home page.** It invites people to install Teme, with the steps for Dokploy, Stackstead, Coolify and a server of their own. Its pictures are today's Teme, and the one that opens the page can be stepped through: the editor, the site, the list of posts. It shows four plugins from the directory and what comes with Teme.
+- The page's title and standfirst are still the page's own. Its body is no longer drawn: the theme says the rest.
+- The header's button is **Install Teme**, on every page. The settings *The follow link's words* and *The follow link's address* are gone with the button they were for.
+- Needs Teme 1.7 or later.
+
+What a site owner does: update the theme, then set the home page's standfirst if you want new words under its title.
+
 ## 0.4.0
 
 - **The documentation's menu** is the one the temecms-site plugin (1.2.0) keeps from Teme's guides: every guide, in its group. Without it the menus `docs`, `docs-editors`, `docs-operators` and `docs-developers` make it, as before. A group of more than twenty pages is folded until the reader is in it.

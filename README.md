@@ -10,7 +10,7 @@ The theme of [temecms.com](https://temecms.com), the TemeCMS project's own websi
 
 ## Requirements
 
-- TemeCMS `^1.0`
+- TemeCMS 1.7 or later
 
 Working on the theme itself (assets, browser checks) needs more: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -43,7 +43,7 @@ To work on a local copy instead, add the theme's folder, as an absolute path, to
 
 | Template | Draws |
 |---|---|
-| `single-page-home` | The home page: opening, four stops, closing |
+| `single-page-home` | The home page: an opening with pictures of Teme to step through, media, themes, backups, four plugins from the directory, what comes with Teme, and the install steps. The page gives its title and standfirst; the theme says the rest, and the page's body is not drawn |
 | `single-page-landing`, `-faq`, `-roadmap`, `single-page` | Pages made of an opening and sections; questions; three columns; plain pages |
 | `archive-doc`, `single-doc` | The documentation home (a card per audience, popular pages, what's new) and a guide, in three columns: the tree with the version switcher, the article, "On this page". Search with Ctrl K (⌘ K, or /); code with its language and Copy; Note, Tip and Warning; previous and next; "Was this page helpful?" |
 | `archive-plugin`, `single-plugin` | Plugins: search, categories with counts, "Works with Teme", sort, counts, page numbers, and on the first page the strips Recently updated, New and Picked by the Teme team. A plugin's page: its header with Install and Source, the tabs Overview, Screenshots, Changelog, Permissions and Support, and the facts beside them (the review, version, releases, Teme range, categories, package, GitHub, "Ratings and reviews: later", the author with more from them, and Report this listing) |
@@ -58,7 +58,7 @@ The directory, Submit and Showcase read the temecms-site plugin's fields (see it
 
 ### How a page's content becomes sections
 
-Landing, home, FAQ and roadmap pages split their content at horizontal rules: the first part is the opening, every later part a section. Inside a section:
+Landing, FAQ and roadmap pages split their content at horizontal rules: the first part is the opening, every later part a section. Inside a section:
 
 - a paragraph that is only bold text is the small label above the section's heading;
 - an `h2` is the section's heading; `h3` headings followed by paragraphs become cards (two or more make a grid);
@@ -94,9 +94,7 @@ Under Site › Themes:
 | Setting | Default |
 |---|---|
 | Maker line (footer) | Made by Krafty Sprouts Media. |
-| The follow link's words | Follow the build |
-| The follow link's address (https only) | https://github.com/temecms |
-| Status line (foot of every page and the home page; empty shows none) | empty |
+| Status line (foot of every page; empty shows none) | empty |
 | Licence line (empty shows none) | MIT licence |
 | Show the latest blog posts on the home page | off |
 | Documentation version label (empty shows the Teme release the site runs) | empty |
