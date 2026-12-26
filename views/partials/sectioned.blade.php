@@ -6,7 +6,7 @@
       - a paragraph that is only a bold link is a quiet button; core's button cards are buttons;
       - a picture beside text is a "stop"; headings (h3) followed by paragraphs are cards; a numbered list is steps.
     A product picture gets its phone and dark versions (partials/pictures).
-    Given $page (an ArticleView) and $variant: home, landing, faq or roadmap.
+    Given $page (an ArticleView) and $variant: landing, faq or roadmap.
 --}}
 @include('theme::partials.pictures')
 @php
@@ -79,7 +79,6 @@
     };
 
     $opening = array_shift($sections);
-    $followLabel = trim((string) ($themeSettings['follow_label'] ?? '')) ?: __('Follow the build');
     $emphasis = (string) ($page->field('emphasis') ?? '');
     $kickerText = (string) ($page->field('kicker') ?? '');
     $title = e($page->title);
@@ -89,12 +88,12 @@
 @endphp
 
 {{-- ===== the opening, in the hero ===== --}}
-<section class="{{ $variant === 'home' ? 'o1-hero' : 'page-hero' }}" aria-labelledby="page-title">
+<section class="page-hero" aria-labelledby="page-title">
     <div class="wrap">
-        @if ($variant !== 'home' && $page->breadcrumbs !== null && count($page->breadcrumbs) > 1)
+        @if ($page->breadcrumbs !== null && count($page->breadcrumbs) > 1)
             @include('theme::partials.crumbs', ['crumbs' => $page->breadcrumbs])
         @endif
-        @if ($kickerText !== '' && $variant !== 'home')<span class="kicker">{{ $kickerText }}</span>@endif
+        @if ($kickerText !== '')<span class="kicker">{{ $kickerText }}</span>@endif
         @if (($icon ?? null) !== null)
             <div class="item-hero">
                 @include('theme::partials.plug-icon', ['icon' => $icon])
@@ -107,7 +106,7 @@
         @else
             <h1 id="page-title">{!! $title !!}</h1>
             @if ($page->standfirst !== null && $page->standfirst !== '')
-                <p class="{{ $variant === 'home' ? 'o1-lead' : 'lead' }}">{{ $page->standfirst }}</p>
+                <p class="lead">{{ $page->standfirst }}</p>
             @endif
         @endif
 
@@ -129,7 +128,7 @@
             @else
                 {!! $flush() !!}
                 @if ($isFigure($node))
-                    <div class="{{ $variant === 'home' ? 'o1-heroshot' : 'heroshot' }}">{!! temecms_pictures($html($node), wide: $variant !== 'home') !!}</div>
+                    <div class="heroshot">{!! temecms_pictures($html($node), wide: true) !!}</div>
                 @elseif ($tag($node) === 'ul' && $node->getElementsByTagName('li')->length > 0 && collect(iterator_to_array($node->getElementsByTagName('li')))->every(fn ($li) => ($li->getElementsByTagName('p')->item(0)?->firstChild ?? $li->firstChild) instanceof DOMElement && ($li->getElementsByTagName('p')->item(0)?->firstChild ?? $li->firstChild)->tagName === 'strong'))
                     <dl class="facts-strip">
                         @foreach ($node->getElementsByTagName('li') as $li)
@@ -155,9 +154,6 @@
         @if ($variant === 'faq')
             <div class="faq-tools" hidden><button class="btn btn-quiet" type="button" data-faq="open">{{ __('Open all') }}</button><button class="btn btn-quiet" type="button" data-faq="close">{{ __('Close all') }}</button></div>
         @endif
-        @if ($variant === 'home' && trim((string) ($themeSettings['status_line'] ?? '')) !== '')
-            <p class="status-line"><b>{{ strtok((string) ($themeSettings['status_line'] ?? ''), '·') }}</b>@foreach (array_slice(array_map('trim', explode('·', (string) ($themeSettings['status_line'] ?? ''))), 1) as $bit)<span>{{ $bit }}</span>@if (! $loop->last)<span class="dot" aria-hidden="true"></span>@endif @endforeach</p>
-        @endif
     </div>
 </section>
 
@@ -174,46 +170,7 @@
         $tone = $index % 2 === 1 ? ' chrome' : '';
     @endphp
 
-    @if ($variant === 'home' && $hasFigure)
-        @php $flip = $index % 2 === 1; @endphp
-        <section class="section{{ $tone }}" aria-label="{{ collect($nodes)->first(fn ($n) => $tag($n) === 'h2')?->textContent }}">
-            <div class="wrap stop{{ $flip ? ' flip' : '' }}">
-                <div class="stop-text">
-                    @if ($kicker !== null)<span class="stop-num">{{ $kicker }}</span>@endif
-                    @foreach ($nodes as $n)
-                        @if ($tag($n) === 'h2')<h2 class="h3x">{!! $inner($n) !!}</h2>
-                        @elseif (! $isFigure($n)){!! $html($n) !!}
-                        @endif
-                    @endforeach
-                </div>
-                <div>
-                    @foreach ($nodes as $n)@if ($isFigure($n)){!! $html($n) !!}@endif @endforeach
-                </div>
-            </div>
-        </section>
-    @elseif ($variant === 'home')
-        {{-- the closing: a heading, a line, buttons, links and the one line about moving --}}
-        @php $links = []; $run = []; @endphp
-        <section class="section closing"@if ($isLast) aria-label="{{ __('Closing') }}"@endif>
-            <div class="wrap">
-                @foreach ($nodes as $n)
-                    @if ($tag($n) === 'h2'){!! $flush() !!}<h2>{!! $inner($n) !!}</h2>
-                    @elseif ($isButton($n)) @php $run[] = $n; @endphp
-                    @elseif ($isCta($n)) @php $links[] = $n; @endphp
-                    @else
-                        {!! $flush() !!}
-                        <p class="{{ $n->getElementsByTagName('a')->length === 1 && str_contains($n->textContent, 'Moving') ? 'wp-line' : '' }}">{!! $inner($n) !!}</p>
-                    @endif
-                @endforeach
-                {!! $flush() !!}
-                @if ($links !== [])
-                    <nav class="link-row" aria-label="{{ __('More about Teme') }}">
-                        @foreach ($links as $l)@php $a = $l->getElementsByTagName('a')->item(0); @endphp<a href="{{ $a->getAttribute('href') }}">{{ $a->textContent }} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>@endforeach
-                    </nav>
-                @endif
-            </div>
-        </section>
-    @elseif ($variant === 'faq')
+    @if ($variant === 'faq')
         <section class="sec tight"@if (collect($nodes)->contains(fn ($n) => $tag($n) === 'h3')) aria-label="{{ __('Questions') }}"@endif>
             <div class="wrap">
                 @if (collect($nodes)->contains(fn ($n) => $tag($n) === 'h3'))

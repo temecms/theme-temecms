@@ -9,7 +9,7 @@ declare(strict_types=1);
  *   php artisan test /path/to/theme-temecms/tests
  *
  * The kit makes empty items, so what these check is what a theme alone decides: which template answers, the
- * one h1, the footer's words and the follow link from the theme's settings. What the site's pages look
+ * one h1, the footer's words and the header's button. What the site's pages look
  * like (sections, pictures, axe at 1280 and 375) is checked by `node tests/pages.mjs` against a site loaded
  * with the temecms-site plugin's starting content.
  */
@@ -95,11 +95,13 @@ it('leaves the status line out while it is empty, as it is by default', function
         ->and($html)->toMatch('/<div class="foot-base">\s*<span class="foot-licence">MIT licence<\/span>/');
 });
 
-it('draws the follow link from its setting, and only to an https address', function (): void {
-    $html = $this->fetch('/')->getContent();
+it('sends the header\'s button to the home page\'s install steps, on every page', function (): void {
+    foreach (['/', '/nothing-is-here/'] as $path) {
+        $html = $this->fetch($path)->getContent();
 
-    expect($html)->toContain('href="https://github.com/temecms"')
-        ->and($html)->toContain('Follow the build');
+        expect(preg_match_all('~<a class="btn btn-primary[^"]*" href="https?://[^"/]+/#install">Install Teme</a>~', $html))->toBe(2)
+            ->and($html)->not->toContain('Follow the build');
+    }
 });
 
 it('draws the theme\'s own icon in the header and the footer', function (): void {
@@ -160,7 +162,7 @@ it('sets the footer\'s words between asterisks in italics, and draws the tagline
         ->and($words('<b>*x*</b>'))->toContain('&lt;b&gt;<em>x</em>&lt;/b&gt;');
 });
 
-it('lists the more links and the follow button in the phone menu, whose icon turns into a cross', function (): void {
+it('lists the more links and Install Teme in the phone menu, whose icon turns into a cross', function (): void {
     $html = $this->fetch('/')->getContent();
 
     expect($html)->toMatch('#<ul class="menu-more">\s*<li><a href="/faq/">FAQ</a></li><li><a href="/roadmap/">Roadmap</a></li>\s*</ul>#')

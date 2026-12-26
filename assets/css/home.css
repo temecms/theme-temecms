@@ -1,0 +1,69 @@
+/* The home page (templates/single-page-home): pictures to step through, plugins from the directory, and the install steps. */
+@layer teme.theme {
+.home-facts { margin-top: 20px; font-size: var(--text-small); color: var(--teme-ink-3); }
+.home-facts a { color: inherit; }
+
+/* Radio buttons drawn as tabs: the one chosen shows its panel. A browser without :has() shows them all. */
+.home-pick { min-width: 0; margin: 0; padding: 0; border: 0; }
+.home-tabs { position: relative; display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.home-tabs input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.home-tabs label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--radius-md); color: var(--teme-ink-2); font: 500 var(--text-body)/1 var(--teme-font-sans); cursor: pointer; }
+.home-tabs label:hover { background: var(--teme-surface-3); }
+.home-tabs input:checked + label { background: var(--accent-soft-2); color: var(--on-accent-soft); }
+.home-tabs input:focus-visible + label { outline: 2px solid var(--ring); outline-offset: 2px; }
+@supports selector(:has(*)) {
+  .home-pick .home-panel { display: none; }
+  .home-pick:has(#see-write:checked) [data-for="see-write"], .home-pick:has(#see-site:checked) [data-for="see-site"], .home-pick:has(#see-posts:checked) [data-for="see-posts"],
+  .home-pick:has(#on-dokploy:checked) [data-for="on-dokploy"], .home-pick:has(#on-stackstead:checked) [data-for="on-stackstead"], .home-pick:has(#on-coolify:checked) [data-for="on-coolify"], .home-pick:has(#on-server:checked) [data-for="on-server"] { display: block; }
+}
+
+.home-show { margin-top: clamp(32px, 5vw, 56px); }
+.home-show figure { margin: 12px 0 0; }
+.home-show figcaption { margin-top: 12px; font-size: var(--text-small); color: var(--teme-ink-3); }
+.home-shot { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--teme-surface); box-shadow: var(--teme-shadow-float); }
+.home-shot img { width: 100%; height: auto; }
+.on-phone { display: none; }
+/* The button to press in a picture; the tabs above do the same from the keyboard. */
+.home-spot { position: absolute; border: 2px solid var(--teme-accent); border-radius: var(--radius-md); cursor: pointer; }
+.home-spot span { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); padding: 6px 10px; border-radius: var(--radius-sm); background: var(--teme-accent); color: var(--teme-on-accent); font: 500 13px/1 var(--teme-font-sans); white-space: nowrap; }
+.spot-view { left: 75.5%; top: 16%; width: 22.7%; height: 4%; }
+.spot-edit { left: 12.8%; top: 54.4%; width: 3.6%; height: 4%; }
+
+.home-head { max-width: 640px; }
+.home-head h2, .home-band h2 { font: 600 clamp(26px, 1.8vw + 16px, 36px)/1.15 var(--teme-font-sans); letter-spacing: -0.02em; }
+.home-head p, .home-band p { margin-top: 12px; color: var(--teme-ink-2); }
+.home-plugins, .home-inside { margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+.home-plugins { list-style: none; }
+.home-plugins a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 20px; border-radius: var(--radius-lg); background: var(--teme-surface); box-shadow: var(--teme-shadow-raised); color: var(--teme-ink); text-decoration: none; }
+.home-plugins a:hover { box-shadow: var(--teme-shadow-float); }
+.home-plugins b { font-weight: 600; }
+.home-plugins .sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; font-size: var(--text-body); line-height: 1.5; color: var(--teme-ink-2); }
+.home-plugins small { margin-top: auto; font-size: var(--text-small); color: var(--teme-ink-3); }
+.home-more { margin-top: 24px; }
+.home-inside { gap: 28px 32px; }
+.home-inside dt { font-weight: 600; }
+.home-inside dd { margin: 6px 0 0; font-size: var(--text-body); line-height: 1.55; color: var(--teme-ink-2); }
+.home-band { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+.home-band > div { max-width: 640px; }
+
+#install { scroll-margin-top: 68px; }
+.home-install .home-pick, .home-install .home-need { max-width: 760px; margin-inline: auto; }
+.home-install .home-head { max-width: none; text-align: center; }
+.home-install .home-head h2 { font-size: var(--mk-h2); }
+.home-install legend { width: 100%; margin: 12px 0 28px; padding: 0; text-align: center; color: var(--teme-ink-2); }
+.home-install .home-panel { margin-top: 16px; padding: clamp(20px, 4vw, 32px); border-radius: var(--radius-lg); background: var(--teme-surface); box-shadow: var(--teme-shadow-raised); }
+.home-install .home-panel h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.home-install ol { margin: 0; padding-left: 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.home-install .home-panel > p { margin-top: 16px; }
+.home-install .home-panel > h3 + p { margin-top: 0; }
+.home-install .muted { color: var(--teme-ink-2); font-size: var(--text-body); }
+.home-install .cmd { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 6px 6px 6px 14px; border-radius: var(--radius-md); background: var(--teme-surface-3); }
+.home-install .cmd code { flex: 1; min-width: 0; padding: 6px 0; font-size: 14px; overflow-wrap: anywhere; }
+.home-need { margin-top: 20px; text-align: center; font-size: var(--text-body); color: var(--teme-ink-2); }
+
+@media (max-width: 640px) {
+  .on-wide, .home-spot { display: none; }
+  .on-phone { display: inline; }
+  .o1-hero .cta-row .btn { flex: 1 1 auto; justify-content: center; }
+}
+}

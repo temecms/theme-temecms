@@ -2,14 +2,14 @@
     "manifest": 1,
     "code": "temecms",
     "name": "TemeCMS",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "description": "The theme of temecms.com, Teme's own public site: a product home page, documentation, plugin and theme directories, and a blog, in neutral grounds with the Ember accent.",
     "author": "TemeCMS",
     "author_url": "https://github.com/temecms",
     "homepage": "https://github.com/temecms",
     "license": "MIT",
     "requires": {
-        "teme": "^1.0"
+        "teme": "^1.7"
     },
     "title_separator": "·",
     "per_page": 100,
@@ -99,7 +99,7 @@
     "templates": {
         "page": {
             "default": "Default",
-            "home": "Home",
+            "home": "Home: the title and standfirst here, the rest from the theme",
             "landing": "Landing: an opening, then sections",
             "faq": "Questions and answers",
             "roadmap": "Roadmap: three columns",
@@ -217,22 +217,6 @@
             "default": "A content management system for publications, made by Krafty Sprouts Media. Teme is Ijaw for *create*."
         },
         {
-            "key": "follow_label",
-            "type": "text",
-            "label": "The follow link's words",
-            "description": "The words of the call to action in the header and on the pages that carry it.",
-            "fieldset": "site",
-            "default": "Follow the build"
-        },
-        {
-            "key": "follow_url",
-            "type": "text",
-            "label": "The follow link's address",
-            "description": "An https address. Anything else is left out and the link falls back to https://github.com/temecms.",
-            "fieldset": "site",
-            "default": "https://github.com/temecms"
-        },
-        {
             "key": "menu_more",
             "type": "text",
             "label": "More links in the phone menu",
@@ -260,7 +244,7 @@
             "key": "home_latest",
             "type": "boolean",
             "label": "Show the latest blog posts on the home page",
-            "description": "Draws the region Home page: from the blog, under the four stops. Fill it under Content › Regions.",
+            "description": "Draws the region Home page: from the blog, above the install steps. Fill it under Content › Regions.",
             "fieldset": "latest",
             "default": false
         },
