@@ -35,7 +35,7 @@
             <button type="button" class="btn btn-quiet" data-tree-open aria-expanded="false" aria-controls="docs-tree" hidden>@include('theme::partials.dir.glyph', ['icon' => 'menu']){{ __('Menu') }}</button>
             <span class="where">@if ($group !== ''){{ $group }} › @endif{{ $page->title }}</span>
         </div>
-        <div class="docs-shell">
+        <div class="docs-shell @if ($toc === []) no-otp @endif">
             @include('theme::partials.dir.docs-tree')
             <div class="docs-main">
                 @include('theme::partials.dir.docs-banner')

@@ -535,6 +535,7 @@
   .otp .back-top { display: inline-block; margin-top: 16px; color: var(--ink-3); }
   .docs-subbar { display: none; }
   .otp-inline { display: none; }
+  @media (min-width: 1241px) { .docs-shell.no-otp { grid-template-columns: 264px minmax(0, 1fr); } .otp-none { display: none; } }
   .old-banner { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-radius: var(--radius-md); background: var(--warn-soft); color: var(--warn-ink); font-size: var(--t-md); margin-bottom: 24px; max-width: 72ch; }
   .old-banner svg { width: 20px; height: 20px; flex: none; margin-top: 2px; }
   .old-banner a { color: inherit; font-weight: 600; }
@@ -597,7 +598,20 @@
   .table-wrap table { width: 100%; border-collapse: collapse; font-size: var(--t-md); line-height: 1.5; }
   .table-wrap th { text-align: left; font-weight: 600; background: var(--surface-2); padding: 10px 14px; white-space: nowrap; }
   .table-wrap td { padding: 10px 14px; box-shadow: 0 -1px 0 var(--line); vertical-align: top; color: var(--ink-2); }
-  .table-wrap td:first-child { white-space: nowrap; }
+  /* A word is never broken in a table: a column is as wide as its longest, and what doesn't fit scrolls, its edge shaded. */
+  .article .table-wrap code { overflow-wrap: break-word; }
+  .table-wrap :is(td, th) p { margin: 0; }
+  .table-wrap :is(td, th) p + p { margin-top: 8px; }
+  .article .table-wrap { padding: 0; background:
+    linear-gradient(to right, var(--page) 30%, transparent) left / 32px 100% no-repeat local,
+    linear-gradient(to left, var(--page) 30%, transparent) right / 32px 100% no-repeat local,
+    linear-gradient(to right, var(--line), transparent) left / 12px 100% no-repeat scroll,
+    linear-gradient(to left, var(--line), transparent) right / 12px 100% no-repeat scroll; }
+  .table-wrap table:has(tr > :nth-child(3)) { min-width: 480px; }
+  .table-wrap table:has(tr > :nth-child(4)) { min-width: 640px; }
+  /* A guide's words keep their measure; its tables take the room beside them. */
+  .docs-main .article, .docs-main .article .prose { max-width: none; }
+  .docs-main .article > :not(.prose), .docs-main .article .prose > :not(.table-wrap, :has(.table-wrap)) { max-width: 72ch; }
   .otp-inline { margin-top: 20px; border-radius: var(--radius-md); background: var(--surface-2); font-size: var(--t-md); }
   .otp-inline summary { cursor: pointer; padding: 10px 14px; font-weight: 600; list-style: none; display: flex; align-items: center; justify-content: space-between; }
   .otp-inline summary::-webkit-details-marker { display: none; }

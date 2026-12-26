@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+- **Tables in the documentation can be read.** A word in a table is never broken in the middle. A table takes the room beside the text, all of it on a guide with no "On this page". What still doesn't fit scrolls inside its frame, with its edge shaded.
+
 ## 0.5.0
 
 - **A new home page.** It invites people to install Teme, with the steps for Dokploy, Stackstead, Coolify and a server of their own. Its pictures are today's Teme, and the one that opens the page can be stepped through: the editor, the site, the list of posts. It shows four plugins from the directory and what comes with Teme.
