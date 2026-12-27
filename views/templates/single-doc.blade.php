@@ -1,7 +1,7 @@
 {{--
     A guide, in the documentation's frame: the tree on the left (with the version switcher), the article in the middle
     (breadcrumbs, title, summary, body with anchors, code with its language and Copy, the callouts, tables that scroll),
-    "On this page" on the right, then previous and next, Edit this page, when it was checked, and "Was this page helpful?".
+    "On this page" on the right, then previous and next, Edit this page, when it was updated, and "Was this page helpful?".
 --}}
 @extends('theme::layouts.base')
 
@@ -25,7 +25,8 @@
         $next = $at !== false && $at < count($flat) - 1 ? $flat[$at + 1] : null;
         $when = $page->revised ?? $page->updated ?? $page->published;
         $checked = __('Updated :date', ['date' => $when->format('j M Y')]);
-        if ($proof !== '' && $proofKey !== 'none') {
+        // Only what helps a reader choose: that someone installed Teme from this guide. The tests that check a guide say nothing to them (#29).
+        if ($proof !== '' && $proofKey === 'dokploy') {
             $checked .= ' · '.$proof;
         }
         $index[] = ['title' => $page->title, 'url' => $page->url, 'summary' => (string) $page->standfirst, 'group' => $group !== '' ? $group : __('This page'), 'headings' => $toc];
