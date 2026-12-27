@@ -52,6 +52,20 @@ it('answers a post with its single template and one h1', function (): void {
         ->and(templateFor($post->url))->toBe('theme::templates.single');
 });
 
+it('shows a post\'s featured image once in the post, loaded first, and small beside it in the list (#25)', function (): void {
+    $with = $this->publish('A post with a picture', 'post', options: ['image' => true]);
+    $without = $this->publish('A post without one', 'post');
+    $post = $this->fetch($with->url)->getContent();
+    $list = $this->fetch('/')->getContent();
+
+    expect(preg_match_all('/<figure class="post-image"><img[^>]*>/', $post))->toBe(1)
+        ->and($post)->toContain('fetchpriority="high"')
+        ->and($this->fetch($without->url)->getContent())->not->toContain('post-image')
+        // The title's link is the one a keyboard and a screen reader meet; the picture beside it says nothing twice.
+        ->and(preg_match_all('/<a class="post-thumb"[^>]*tabindex="-1" aria-hidden="true"><img[^>]*alt=""/', $list))->toBe(1)
+        ->and(substr_count($list, 'class="has-image"'))->toBe(1);
+});
+
 it('answers a page with its page template and one h1', function (): void {
     $page = $this->publish('A page', 'page');
     $response = $this->fetch($page->url);

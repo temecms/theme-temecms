@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+
+- **Posts show their featured image.** It stands under the title and summary, a little wider than the words, and a small one stands beside the post in the blog's list. A post without one looks as before (#25).
+
 ## 0.5.1
 
 - **Tables in the documentation can be read.** A word in a table is never broken in the middle. A table takes the room beside the text, all of it on a guide with no "On this page". What still doesn't fit scrolls inside its frame, with its edge shaded.
