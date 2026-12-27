@@ -2,7 +2,7 @@
     "manifest": 1,
     "code": "temecms",
     "name": "TemeCMS",
-    "version": "0.5.1",
+    "version": "0.6.0",
     "description": "The theme of temecms.com, Teme's own public site: a product home page, documentation, plugin and theme directories, and a blog, in neutral grounds with the Ember accent.",
     "author": "TemeCMS",
     "author_url": "https://github.com/temecms",
@@ -24,7 +24,9 @@
         "wide": "(min-width: 75rem) 1200px, 100vw",
         "shot": "(min-width: 75rem) 1200px, (min-width: 60rem) 66vw, 100vw",
         "card": "(min-width: 64rem) 380px, (min-width: 40rem) 45vw, 100vw",
-        "thumb": "(min-width: 40rem) 224px, 100vw"
+        "thumb": "(min-width: 40rem) 224px, 100vw",
+        "post": "(min-width: 65rem) 960px, 100vw",
+        "row": "(min-width: 48rem) 240px, 160px"
     },
     "fonts": [
         {
