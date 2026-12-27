@@ -257,13 +257,16 @@ img, svg { display: block; }
 .prod-jump a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: var(--radius-full); background: var(--teme-surface); box-shadow: var(--teme-shadow-raised); color: var(--teme-ink); text-decoration: none; font: 500 var(--text-body)/1 var(--teme-font-sans); }
 .prod-jump a:hover { background: var(--teme-surface-2); }
 .hood { margin-top: 32px; background: var(--teme-surface); border-radius: var(--radius-xl); box-shadow: var(--teme-shadow-raised); }
-.hood-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 20px 24px; align-items: start; }
+/* The icon beside the heading, with the words under the heading; from 900 up, three columns. */
+.hood-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 16px; padding: 20px 24px; align-items: start; }
+.hood-row > * { grid-column: 2; }
+.hood-row > .ico { grid-column: 1; grid-row: 1 / span 2; }
 .hood-row + .hood-row { box-shadow: 0 -1px 0 var(--teme-line); }
 .hood-row .ico { width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--accent-soft); color: var(--on-accent-soft); display: grid; place-items: center; }
 .hood-row .ico svg { width: 20px; height: 20px; }
 .hood-row h3 { font: 600 var(--text-lead)/1.35 var(--teme-font-sans); }
 .hood-row p { margin-top: 2px; color: var(--teme-ink-2); font-size: var(--text-body); }
-@media (min-width: 900px) { .hood-row { grid-template-columns: 40px minmax(0, 0.9fr) minmax(0, 1.4fr); align-items: center; } .hood-row p { margin-top: 0; } }
+@media (min-width: 900px) { .hood-row { grid-template-columns: 40px minmax(0, 0.9fr) minmax(0, 1.4fr); align-items: center; } .hood-row > *, .hood-row > .ico { grid-column: auto; grid-row: auto; } .hood-row p { margin-top: 0; } }
 
 /* Shots added for these pages */
 .bk-state { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: var(--radius-lg); background: var(--teme-ok-soft); margin-bottom: 14px; }

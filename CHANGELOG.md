@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1
+
+- **On a phone or a small tablet, a card with an icon keeps its words in the wide column.** They were squeezed under the icon, one word a line, in "Five decisions" on the Developers page (#27).
+- "Was this page helpful?" stands level with its Yes and No buttons (#28).
+- The foot of a guide says when it was updated, and no longer "Checked by tests" (#29).
+
 ## 0.6.0
 
 - **Posts show their featured image.** It stands under the title and summary, a little wider than the words, and a small one stands beside the post in the blog's list. A post without one looks as before (#25).
